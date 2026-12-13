@@ -7,7 +7,7 @@ Command: `vulture tests`
 Exit code: 3
 
 ```text
-tests\ru\hse\client\TestServerClientSystem.py:27: unused method 'server_for_tests' (60% confidence)
+tests\ru\hse\client\TestServerClientSystem.py:23: unused method 'server_for_tests' (60% confidence)
 tests\ru\hse\client\TestServerlessAccountManagerAuth.py:23: unused attribute 'return_value' (60% confidence)
 tests\ru\hse\client\TestServerlessAccountManagerAuth.py:46: unused attribute 'return_value' (60% confidence)
 tests\ru\hse\client\TestServerlessAccountManagerAuth.py:90: unused attribute 'return_value' (60% confidence)
@@ -100,7 +100,7 @@ Command: `vulture src tests vulture_whitelist.py`
 Exit code: 3
 
 ```text
-tests\ru\hse\client\TestServerClientSystem.py:27: unused method 'server_for_tests' (60% confidence)
+tests\ru\hse\client\TestServerClientSystem.py:23: unused method 'server_for_tests' (60% confidence)
 tests\ru\hse\client\TestServerlessAccountManagerAuth.py:23: unused attribute 'return_value' (60% confidence)
 tests\ru\hse\client\TestServerlessAccountManagerAuth.py:46: unused attribute 'return_value' (60% confidence)
 tests\ru\hse\client\TestServerlessAccountManagerAuth.py:90: unused attribute 'return_value' (60% confidence)
@@ -198,7 +198,7 @@ Exit code: 1
 [main]	INFO	cli include tests: None
 [main]	INFO	cli exclude tests: None
 [main]	INFO	running on Python 3.12.10
-Run started:2026-12-13 19:16:48.830173+00:00
+Run started:2026-12-13 19:28:41.363413+00:00
 
 Test results:
 >> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
@@ -215,94 +215,94 @@ Test results:
    Severity: Low   Confidence: High
    CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
    More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html
-   Location: tests\ru\hse\client\TestServerClientSystem.py:41:22
-40	        with log_path.open("w") as log:
-41	            process = Popen(
-42	                ["java", "-jar", jar_path.name],
-43	                cwd=str(server_dir),
-44	                stdin=PIPE,
-45	                stdout=log,
-46	                stderr=log,
-47	                text=True,
-48	            )
-49	
+   Location: tests\ru\hse\client\TestServerClientSystem.py:36:22
+35	        with log_path.open("w") as log:
+36	            process = Popen(
+37	                ["java", "-jar", jar_path.name],
+38	                cwd=str(server_dir),
+39	                stdin=PIPE,
+40	                stdout=log,
+41	                stderr=log,
+42	                text=True,
+43	            )
+44	
 
 --------------------------------------------------
 >> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
    Severity: Low   Confidence: High
    CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
    More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
-   Location: tests\ru\hse\client\TestServerClientSystem.py:41:22
-40	        with log_path.open("w") as log:
-41	            process = Popen(
-42	                ["java", "-jar", jar_path.name],
-43	                cwd=str(server_dir),
-44	                stdin=PIPE,
-45	                stdout=log,
-46	                stderr=log,
-47	                text=True,
-48	            )
-49	
+   Location: tests\ru\hse\client\TestServerClientSystem.py:36:22
+35	        with log_path.open("w") as log:
+36	            process = Popen(
+37	                ["java", "-jar", jar_path.name],
+38	                cwd=str(server_dir),
+39	                stdin=PIPE,
+40	                stdout=log,
+41	                stderr=log,
+42	                text=True,
+43	            )
+44	
 
 --------------------------------------------------
 >> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
    Severity: Low   Confidence: High
    CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
    More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
-   Location: tests\ru\hse\client\TestServerClientSystem.py:75:21
-74	        # arrange
-75	        rand_value = randint(0, 2000)
-76	        login = f"loginRegisterCorrect_{rand_value}"
+   Location: tests\ru\hse\client\TestServerClientSystem.py:69:21
+68	    def test_client_register_success(self):
+69	        rand_value = randint(0, 2000)
+70	        login = f"loginRegisterCorrect_{rand_value}"
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
    Severity: Low   Confidence: High
    CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
    More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
-   Location: tests\ru\hse\client\TestServerClientSystem.py:82:8
-81	        # assert
-82	        assert account is not None
-83	        assert account.active_session
+   Location: tests\ru\hse\client\TestServerClientSystem.py:74:8
+73	
+74	        assert account is not None
+75	        assert account.active_session is not None
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
    Severity: Low   Confidence: High
    CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
    More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
-   Location: tests\ru\hse\client\TestServerClientSystem.py:83:8
-82	        assert account is not None
-83	        assert account.active_session
-84	
+   Location: tests\ru\hse\client\TestServerClientSystem.py:75:8
+74	        assert account is not None
+75	        assert account.active_session is not None
+76	
 
 --------------------------------------------------
 >> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
    Severity: Low   Confidence: High
    CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
    More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
-   Location: tests\ru\hse\client\TestServerClientSystem.py:89:21
-88	        # arrange
-89	        rand_value = randint(0, 2000)
-90	        login = f"loginCorrectForRelogin_{rand_value}"
+   Location: tests\ru\hse\client\TestServerClientSystem.py:80:21
+79	    def test_client_login_success(self):
+80	        rand_value = randint(0, 2000)
+81	        login = f"loginCorrectForRelogin_{rand_value}"
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
    Severity: Low   Confidence: High
    CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
    More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
-   Location: tests\ru\hse\client\TestServerClientSystem.py:98:8
-97	        # assert
-98	        assert account is not None
-99	        assert account.active_session
+   Location: tests\ru\hse\client\TestServerClientSystem.py:87:8
+86	
+87	        assert account is not None
+88	        assert account.active_session is not None
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
    Severity: Low   Confidence: High
    CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
    More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
-   Location: tests\ru\hse\client\TestServerClientSystem.py:99:8
-98	        assert account is not None
-99	        assert account.active_session
-100	
+   Location: tests\ru\hse\client\TestServerClientSystem.py:88:8
+87	        assert account is not None
+88	        assert account.active_session is not None
+89	
 
 --------------------------------------------------
 >> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'

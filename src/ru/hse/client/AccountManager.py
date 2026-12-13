@@ -109,7 +109,7 @@ class AccountManager:
             return OperationResponse.CONNECTION_ERROR_RESPONSE
         response = self.server_auth_data.register(login, password)
         return self._auth_response(
-            login, response, (OperationResponse.ALREADY_INITIATED,), False
+            login, response, (OperationResponse.ALREADY_INITIATED,)
         )
 
     def call_login(self, login: str, password: str) -> OperationResponse:
@@ -123,18 +123,13 @@ class AccountManager:
                 OperationResponse.NO_USER_INCORRECT_PASSWORD,
                 OperationResponse.ALREADY_LOGGED,
             ),
-            True,
         )
 
     def _auth_response(
-        self,
-        login: str,
-        response: OperationResponse,
-        error_codes: tuple[int, ...],
-        allow_zero: bool,
+        self, login: str, response: OperationResponse, error_codes: tuple[int, ...]
     ) -> OperationResponse:
         if response.code == OperationResponse.SUCCEED:
-            return self._create_account(login, response, allow_zero)
+            return self._create_account(login, response)
         if response.code in (
             OperationResponse.CONNECTION_ERROR,
             OperationResponse.UNDEFINED_ERROR,
@@ -144,10 +139,10 @@ class AccountManager:
         return OperationResponse(OperationResponse.INCORRECT_RESPONSE, response)
 
     def _create_account(
-        self, login: str, response: OperationResponse, allow_zero: bool
+        self, login: str, response: OperationResponse
     ) -> OperationResponse:
         session = response.body
-        if not isinstance(session, int) or (not allow_zero and not session):
+        if not isinstance(session, int):
             return OperationResponse(OperationResponse.INCORRECT_RESPONSE, response)
         account = Account(login)
         account.active_session = session
@@ -158,7 +153,7 @@ class AccountManager:
         if self.server_auth_data is None:
             return OperationResponse.CONNECTION_ERROR_RESPONSE
         session = account.get_active_session()
-        if not session:
+        if session is None:
             return OperationResponse.NOT_LOGGED_RESPONSE
         response = self.server_auth_data.logout(account.get_login(), session)
         if response.code in (

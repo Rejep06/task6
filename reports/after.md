@@ -64,13 +64,13 @@ Exit code: 0
 [main]	INFO	cli include tests: None
 [main]	INFO	cli exclude tests: None
 [main]	INFO	running on Python 3.12.10
-Run started:2026-12-13 19:16:40.509227+00:00
+Run started:2026-12-13 19:28:29.914702+00:00
 
 Test results:
 	No issues identified.
 
 Code scanned:
-	Total lines of code: 549
+	Total lines of code: 544
 	Total lines skipped (#nosec): 0
 	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 3
 
@@ -96,5 +96,5 @@ Exit code: 0
 
 ```text
 .......................................................................  [100%]
-71 passed in 6.92s
+71 passed in 7.61s
 ```
