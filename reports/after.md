@@ -7,7 +7,7 @@ Command: `black --check --diff .`
 Exit code: 0
 
 ```text
-All done! \u2728 \U0001f370 \u2728
+All done! ✨ 🍰 ✨
 18 files would be left unchanged.
 ```
 
@@ -38,7 +38,7 @@ Command: `pyrefly check`
 Exit code: 0
 
 ```text
- INFO Checking project configured at `C:\Users\Windows 11 Pro\Documents\3 курс\ОКиТ\task6\pyrefly.toml`
+ INFO Checking project configured at `/home/runner/work/task6/task6/pyrefly.toml`
  INFO 0 errors
 ```
 
@@ -59,42 +59,42 @@ Command: `bandit -r src`
 Exit code: 0
 
 ```text
-[main]	INFO	profile include tests: None
-[main]	INFO	profile exclude tests: None
-[main]	INFO	cli include tests: None
-[main]	INFO	cli exclude tests: None
-[main]	INFO	running on Python 3.12.10
-Run started:2026-12-13 19:28:29.914702+00:00
-
-Test results:
-	No issues identified.
-
-Code scanned:
-	Total lines of code: 544
-	Total lines skipped (#nosec): 0
-	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 3
-
-Run metrics:
-	Total issues (by severity):
-		Undefined: 0
-		Low: 0
-		Medium: 0
-		High: 0
-	Total issues (by confidence):
-		Undefined: 0
-		Low: 0
-		Medium: 0
-		High: 0
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[main]	INFO	running on Python 3.12.16
+Run started:2026-12-13 19:29:22.135687+00:00
+
+Test results:
+	No issues identified.
+
+Code scanned:
+	Total lines of code: 544
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 3
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
 Files skipped (0):
 ```
 
 ## pytest
 
-Command: `C:\Users\Windows 11 Pro\Documents\3 курс\ОКиТ\task6\.venv\Scripts\python.exe -m pytest -q`
+Command: `/opt/hostedtoolcache/Python/3.12.16/x64/bin/python -m pytest -q`
 
 Exit code: 0
 
 ```text
-.......................................................................  [100%]
-71 passed in 7.61s
+.......................................................................  [100%]
+71 passed in 8.66s
 ```
